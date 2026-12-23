@@ -1,0 +1,13 @@
+node_modules
+.next
+out
+next-env.d.ts
+*.tsbuildinfo
+.env*
+!.env.example
+*.bak
+.DS_Store
+.vercel
+demo/dist
+public/sw.js
+public/workbox-*.js

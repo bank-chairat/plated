@@ -1,0 +1,21 @@
+@import '../app/globals.css';
+@source '../app';
+@source '../components';
+@source '../lib';
+@font-face { font-family: 'Inter V'; src: url('@fontsource-variable/inter/files/inter-latin-wght-normal.woff2') format('woff2'); font-weight: 100 900; }
+@font-face { font-family: 'Fraunces V'; src: url('@fontsource-variable/fraunces/files/fraunces-latin-wght-normal.woff2') format('woff2'); font-weight: 100 900; }
+:root { --font-inter: 'Inter V'; --font-fraunces: 'Fraunces V'; --sat: 0px; --sab: 0px; }
+html, body { margin: 0; height: 100%; } body { font-family: 'Inter V', sans-serif; -webkit-font-smoothing: antialiased; }
+
+[data-framed] { --sat: 42px; --sab: 14px; } ::-webkit-scrollbar { display: none; } * { scrollbar-width: none; }
+.bar { position: fixed; z-index: 2147483000; inset: 0 0 auto; height: 40px; padding: 8px 26px 0 30px; display: flex; align-items: center; justify-content: space-between; font-size: 14px; color: #1c231d; pointer-events: none; } .bar.light { color: #fff; }
+.corners { position: fixed; z-index: 2147483001; inset: 0; border-radius: 50px; box-shadow: 0 0 0 40px #fbfbfa; pointer-events: none; }
+
+[data-photo-open] .bar { color: #fff; }
+.bar { transition: color .2s; }
+
+/* needs a camera or a payment account, so there is nothing to open here */
+[data-needs-camera], [data-needs-network], :has(> [data-off]) { display: none; }
+
+/* the address is there to read; there is no mail app to open */
+a[href^="mailto:"] { pointer-events: none; }

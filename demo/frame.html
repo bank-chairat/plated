@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Plated</title><style>
+html,body{margin:0;height:100%;overflow:hidden;background:#fff}
+.phone{position:absolute;left:50%;top:50%;width:395px;height:810px;margin:-405px 0 0 -197.5px;border-radius:60px;background:#fbfbfa;box-shadow:inset 0 0 0 1px #d6d6d1}
+.phone iframe{position:absolute;left:10px;top:10px;width:375px;height:790px;border:0;border-radius:50px;clip-path:inset(0 round 50px);background:#fff}
+.phone:after{content:"";position:absolute;left:50%;bottom:16px;width:116px;height:4px;margin-left:-58px;border-radius:9px;background:#8886;pointer-events:none}
+.phone i{position:absolute;width:3px;border-radius:3px;background:#d6d6d1}.phone u{position:absolute;z-index:1;left:50%;top:24px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:#000;pointer-events:none}
+.bare .phone{inset:0;width:auto;height:auto;margin:0;border-radius:0;box-shadow:none;transform:none!important}.bare .phone iframe{inset:0;clip-path:none;width:100%;height:100%;border-radius:0}.bare .phone i,.bare .phone u,.bare .phone:after{display:none}
+</style></head><body><div class="phone"><i style="left:-3px;top:158px;height:48px"></i><i style="left:-3px;top:216px;height:48px"></i><i style="right:-3px;top:184px;height:76px"></i><iframe title="Plated, with sample data"></iframe><u></u></div>
+<script id="app" type="application/json">__APP__</script>
+<script>
+const phone=document.querySelector('.phone'),frame=phone.querySelector('iframe'),only=document.documentElement.hasAttribute('data-embed');
+let bare=null;
+const fit=()=>{const b=!only&&(innerWidth<560||innerHeight<440);document.body.classList.toggle('bare',b);phone.style.transform=`scale(${only?innerWidth/403:Math.min(1.25,(innerHeight-20)/810)})`;
+if(b!==bare){bare=b;let h=JSON.parse(document.getElementById('app').textContent);if(!b)h=h.replace('<html lang="en">','<html lang="en" data-framed>');frame.srcdoc=h}};
+addEventListener('resize',fit);fit();
+</script></body></html>
